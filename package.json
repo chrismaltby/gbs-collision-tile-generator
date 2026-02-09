@@ -1,0 +1,25 @@
+{
+  "name": "gbs-collision-tile-generator",
+  "version": "1.0.0",
+  "description": "A tool for creating collision tile images for use in GB Studio scene type plugins",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/gbs-collision-tile-generator.js",
+    "build:example": "node src/gbs-collision-tile-generator.js -i examples/exclamation.png -v",
+    "build:web": "esbuild web/js/app.js --bundle --outfile=web/js/bundle.js --format=esm",
+    "serve:web": "python3 -m http.server 8000 --directory web"
+  },
+  "bin": {
+    "gbs-collision-tile-generator": "./src/gbs-collision-tile-generator.js"
+  },
+  "author": "Chris Maltby",
+  "license": "MIT",
+  "dependencies": {
+    "canvas": "^3.1.0",
+    "commander": "^14.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.12"
+  }
+}

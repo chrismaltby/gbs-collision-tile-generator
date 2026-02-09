@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GB Studio Collision Tile Generator</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="upload-section">
+        <div class="container">
+          <h1>GB Studio Collision Tile Generator</h1>
+          <p class="subtitle">
+            A tool for creating collision tile images for use in GB Studio scene
+            type plugins
+          </p>
+
+          <div class="editor-layout">
+            <div class="editor-section">
+              <h2>Icon Editor</h2>
+              <div class="grid-editor-container">
+                <div class="grid-editor" id="grid-editor"></div>
+                <div class="grid-controls">
+                  <button class="secondary-btn" id="clear-grid">Clear</button>
+                  <button class="secondary-btn" id="fill-grid">Fill</button>
+                </div>
+                <button class="generate-btn" id="generate-btn">
+                  Generate Hex
+                </button>
+                <div id="manual-result" style="display: none">
+                  <div class="result-hex-container result-item">
+                    <div class="result-hex" id="manual-hex"></div>
+                    <button class="copy-btn" id="manual-copy-btn">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-section-divider"><span>OR</span></div>
+
+            <div class="editor-section">
+              <h2>Upload PNGs</h2>
+              <div class="file-inputs">
+                <div class="file-drop-zone" id="icon-drop-zone">
+                  <input
+                    type="file"
+                    id="icon-file"
+                    accept=".png"
+                    multiple
+                    style="display: none"
+                  />
+                  <div class="drop-label">
+                    Drop PNG Files Here<br />
+                    <span class="file-hint"
+                      >8x8px .png files (multiple files supported)</span
+                    >
+                  </div>
+                  <button
+                    class="browse-btn"
+                    onclick="document.getElementById('icon-file').click()"
+                  >
+                    Browse
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="results-container" style="display: none">
+            <h2>Results</h2>
+            <div id="results-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/bundle.js"></script>
+  </body>
+</html>
